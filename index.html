@@ -3,129 +3,264 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WristFit SG Store — Live Watch Price Tracker for Singapore</title>
-<meta name="description" content="Daily-updated SGD prices for small-wrist friendly watches in Singapore: Tudor, Seiko, Tissot, Citizen, Hamilton, Longines, Cartier and more. AD vs grey, price history, fit-first picks.">
+<title>WristFit SG Store — SG Watch &amp; Grey-Market Price Reference</title>
+<meta name="description" content="Singapore-landed watch price reference (incl. 9% import GST where applicable) for small-wrist friendly watches, synced with wristfitsg.com.">
 <link rel="canonical" href="https://wristfitsg.store/">
-<meta property="og:title" content="WristFit SG Store — Live Watch Prices in Singapore">
-<meta property="og:description" content="Daily-updated SGD watch prices across SG retailers. Fit-first: every model sized for 6–7 inch wrists.">
+<meta property="og:title" content="WristFit SG Store — SG Watch & Grey-Market Price Reference">
+<meta property="og:description" content="SG RRP, grey-market & overseas listings converted to landed SGD (incl. 9% GST), linked directly to wristfitsg.com fit checks.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://wristfitsg.store/">
 <style>
-:root{--bg:#0d1117;--fg:#e6edf3;--dim:#8b949e;--acc:#58a6ff;--card:#161b22;--line:#30363d;--ok:#3fb950;--warn:#d29922}
+:root{
+  --bg:#0d1117;--fg:#e6edf3;--dim:#8b949e;--acc:#58a6ff;--card:#161b22;
+  --line:#30363d;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--chip:#21262d;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 'Segoe UI',system-ui,sans-serif}
-.wrap{max-width:960px;margin:0 auto;padding:24px 16px 64px}
-header{border-bottom:1px solid var(--line);padding:18px 0;margin-bottom:8px}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 'Segoe UI',system-ui,-apple-system,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:24px 16px 64px}
+header{border-bottom:1px solid var(--line);padding:16px 0 18px;margin-bottom:14px}
 .brand{display:flex;align-items:center;gap:10px}
-.logo{background:var(--acc);color:#0d1117;font-weight:800;border-radius:8px;padding:4px 10px}
+.logo{background:var(--acc);color:#0d1117;font-weight:800;border-radius:8px;padding:4px 10px;font-size:14px}
 h1{font-size:22px;margin:0}
 .tag{color:var(--dim);font-size:13.5px;margin:6px 0 0}
 .hub{font-size:12.5px;color:var(--dim);margin-top:6px}
 .hub a{color:var(--acc);text-decoration:none}
-.updated{font-size:12px;color:var(--ok);margin:14px 0 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.card:hover{border-color:var(--acc)}
-.brandline{display:flex;justify-content:space-between;align-items:baseline}
-.b{color:var(--dim);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
-.fit{font-size:11px;color:var(--acc);border:1px solid var(--acc);border-radius:999px;padding:1px 8px;white-space:nowrap}
-.name{font-size:16.5px;font-weight:700;margin:4px 0 2px}
-.nick{color:var(--dim);font-size:12.5px;margin-bottom:8px}
-.pricerow{display:flex;justify-content:space-between;align-items:baseline;padding:5px 0;border-top:1px dashed var(--line)}
-.pricerow:first-of-type{border-top:none}
-.retailer{font-size:12.5px;color:var(--dim)}
-.price{font-weight:700;font-size:14.5px}
-.price.na{color:var(--dim);font-weight:400}
-.best{color:var(--ok);font-size:10.5px;text-transform:uppercase;letter-spacing:.05em}
-.msrp{color:var(--dim);font-size:11.5px;margin-top:6px}
-.specs{font-size:11.5px;color:var(--dim);margin-top:4px}
-footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--dim);font-size:12px}
-a{color:var(--acc)}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px}
-.filters button{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;font-size:12.5px}
-.filters button.on{border-color:var(--acc);color:var(--acc)}
-.note{background:#12172b;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:12.5px;color:var(--dim);margin:14px 0}
+.hub a:hover{text-decoration:underline}
+.meta-bar{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--dim);margin-top:12px}
+.meta-bar strong{color:var(--fg)}
+.banner{background:#121826;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:12.5px;color:var(--dim);margin:14px 0}
+.banner strong{color:var(--fg)}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 10px}
+.controls input,.controls select{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:7px 11px;font-size:13px}
+.controls input{flex:1;min-width:180px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 6px}
+.filters button{background:var(--chip);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer;font-size:12px}
+.filters button.on{border-color:var(--acc);color:var(--acc);background:rgba(88,166,255,.1)}
+.count{font-size:12.5px;color:var(--dim);margin:10px 0 6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.card:hover{border-color:#445063}
+.brandline{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.b{color:var(--dim);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.size-pill{font-size:11px;color:var(--acc);border:1px solid rgba(88,166,255,.4);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.name{font-size:16.5px;font-weight:700;line-height:1.25}
+.sub{color:var(--dim);font-size:12px}
+.rrp-row{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;padding:6px 0 4px;border-top:1px solid var(--line);margin-top:4px}
+.rrp-row .label{color:var(--dim)}
+.rrp-row .val{font-weight:600}
+.listing{background:#0f141b;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12.5px}
+.listing-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.listing-price{font-weight:700;font-size:14.5px}
+.listing-meta{color:var(--dim);font-size:11.5px;margin-top:3px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.badge{font-size:10.5px;border-radius:4px;padding:1px 6px;font-weight:600;border:1px solid transparent}
+.badge-ok{color:var(--ok);border-color:rgba(63,185,80,.4);background:rgba(63,185,80,.08)}
+.badge-warn{color:var(--warn);border-color:rgba(210,153,34,.45);background:rgba(210,153,34,.08)}
+.badge-bad{color:var(--bad);border-color:rgba(248,81,73,.45);background:rgba(248,81,73,.08)}
+.badge-neutral{color:var(--dim);border-color:var(--line);background:var(--chip)}
+.empty-listing{color:var(--dim);font-size:12px;font-style:italic;padding:6px 0}
+.card-foot{margin-top:auto;padding-top:8px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:center;font-size:12px}
+.card-foot a{color:var(--acc);text-decoration:none}
+.card-foot a:hover{text-decoration:underline}
+footer{margin-top:38px;padding-top:16px;border-top:1px solid var(--line);color:var(--dim);font-size:12px}
+footer a{color:var(--acc)}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
   <div class="brand"><span class="logo">WF</span><h1>WristFit SG Store</h1></div>
-  <p class="tag">Live watch price tracker for Singapore — fit-first: every model sized for 6–7″ wrists.</p>
-  <p class="hub">Companion to <a href="https://wristfitsg.com">wristfitsg.com</a> · Fit Checker · Paper Tape · Lug-to-Lug Guide</p>
-  <p class="updated" id="updated">checking…</p>
+  <p class="tag">Singapore watch &amp; grey-market price reference — every model synced to WristFit SG specs.</p>
+  <p class="hub">Companion to <a href="https://wristfitsg.com/">wristfitsg.com</a> · <a href="https://wristfitsg.com/guides/watch-index.html">Watch Index (306 models)</a> · <a href="https://wristfitsg.com/guides/fit-checker.html">Fit Checker</a> · <a href="https://wristfitsg.com/guides/sg-gst-calculator.html">9% GST Calculator</a></p>
+  <div class="meta-bar">
+    <span>FX updated: <strong id="fx-date">—</strong></span>
+    <span>GST rule: <strong>9% above S$400 CIF</strong> (overseas)</span>
+    <span>Staleness cutoff: <strong>30 days</strong></span>
+  </div>
 </header>
 
-<div class="note" id="banner">Prices collected from SG/AU retailers daily. AD = authorised dealer · Grey = secondhand/parallel market ask (negotiable, not a transaction price). FX: AU$→S$ fixed-rate reference. Not affiliated with any retailer. Prices may vary — always confirm with the seller.</div>
+<div class="banner">
+  <strong>Price reference only — not an endorsement.</strong> Always verify warranty, box/papers, serial, and live stock with the seller before paying.
+  Overseas listings show <strong>estimated landed SGD</strong> (converted using recorded FX + 9% Singapore import GST above S$400 CIF).
+  Listings older than 30 days are flagged <span class="badge badge-warn">Stale</span>.
+</div>
 
-<div class="filters" id="filters"></div>
+<div class="controls">
+  <input type="search" id="search" placeholder="Search brand, model, or ref…" aria-label="Search watches">
+  <select id="kind-filter" aria-label="Filter by listing type">
+    <option value="all">All models</option>
+    <option value="priced">Has tracked listing</option>
+    <option value="grey">Grey market / Pre-owned</option>
+    <option value="ad">AD listing</option>
+  </select>
+  <select id="sort" aria-label="Sort models">
+    <option value="brand">Brand A–Z</option>
+    <option value="rrp-asc">SG RRP (low → high)</option>
+    <option value="rrp-desc">SG RRP (high → low)</option>
+    <option value="delta">Biggest vs RRP</option>
+  </select>
+</div>
+
+<div class="filters" id="brand-filters" role="group" aria-label="Filter by brand"></div>
+<p class="count" id="count">Loading…</p>
 <div class="grid" id="grid"></div>
 
 <footer>
-  <p><b>How this works:</b> A crawler collects listed prices daily from participating retailers and marketplaces. AD prices are recommended retail; grey prices are listing asks. 30-day history per model coming once the pipeline has a week of data. Last built: <span id="built"></span>.</p>
-  <p>© WristFit SG · <a href="https://wristfitsg.com/about.html">Method &amp; editorial stance</a> · corrections: wristfitsg@gmail.com</p>
+  <p><strong>How data stays honest:</strong> Specs, refs, and official SG RRP are synced from <a href="https://wristfitsg.com/">wristfitsg.com</a>. FX rates and GST math are validated weekly via GitHub Actions. No fabricated RRP or silent stale prices.</p>
+  <p>© WristFit SG · <a href="https://wristfitsg.com/about.html">About &amp; method</a> · corrections: <a href="mailto:wristfitsg@gmail.com">wristfitsg@gmail.com</a></p>
 </footer>
 </div>
 
 <script>
+const STALE_DAYS = 30;
 let MODELS = [];
 let PRICES = null;
 let activeBrand = "all";
 
-async function load(){
-  try{
-    const [m, p] = await Promise.all([
-      fetch("data/models.json").then(r=>r.json()),
-      fetch("data/prices.json").then(r=>r.json()).catch(()=>null)
-    ]);
-    MODELS = m.models;
-    PRICES = p;
-    document.getElementById("updated").textContent =
-      PRICES ? "Prices checked: " + PRICES.checked_at + " (SGD)" : "First crawl pending — showing RRP only";
-    document.getElementById("built").textContent = new Date().toLocaleDateString("en-SG");
-    render();
-  }catch(e){
-    document.getElementById("grid").innerHTML = "<div class='card'>Failed to load data. " + e + "</div>";
-  }
+function fmtSgd(v){
+  if (v == null || !isFinite(v)) return "Unpublished";
+  return "S$" + Math.round(v).toLocaleString("en-SG");
 }
-function priceEntries(model){
-  const res = [];
-  if (PRICES && PRICES.models && PRICES.models[model.slug]){
-    for (const e of PRICES.models[model.slug]){
-      let sgd = e.price_sgd;
-      if (sgd == null && e.price_aud) sgd = Math.round(e.price_aud * (PRICES.fx_aud_sgd||0.88));
-      if (sgd == null && e.price_sgd == null) { res.push({retailer:e.retailer, sgd:null, url:e.url, kind:e.kind}); continue; }
-      res.push({retailer:e.retailer, sgd, url:e.url, kind:e.kind});
-    }
-  }
-  // fallback: MSRP as reference row if nothing collected yet
-  if (!res.length){
-    res.push({retailer:"RRP (no live price yet)", sgd:model.msrp_sgd, url:"https://wristfitsg.com", kind:"rrp"});
-  }
-  return res;
+function daysOld(isoDate){
+  if (!isoDate) return null;
+  const d = new Date(isoDate + "T00:00:00Z");
+  if (isNaN(d.getTime())) return null;
+  return Math.floor((Date.now() - d.getTime()) / 86400000);
 }
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function calcListing(e){
+  const fx = (PRICES && PRICES.fx_rates_to_sgd) || {SGD:1};
+  const gstRate = (PRICES && PRICES.gst_rate != null) ? PRICES.gst_rate : 0.09;
+  const threshold = (PRICES && PRICES.gst_threshold_sgd != null) ? PRICES.gst_threshold_sgd : 400;
+  const rate = fx[e.currency] != null ? fx[e.currency] : 1;
+  const exGst = e.price_sgd_ex_gst != null ? e.price_sgd_ex_gst : Math.round(e.sticker_price * rate * 100) / 100;
+  const gstApplied = e.gst_applied != null ? e.gst_applied : (Boolean(e.overseas) && exGst > threshold);
+  const landed = e.gst_landed_sgd != null ? e.gst_landed_sgd : (gstApplied ? Math.round(exGst * (1 + gstRate) * 100) / 100 : exGst);
+  return { ...e, exGst, landed, gstApplied, ageDays: daysOld(e.checked_at) };
+}
+function listingsFor(slug){
+  const raw = (PRICES && PRICES.models && PRICES.models[slug]) || [];
+  return raw.map(calcListing).sort((a, b) => a.landed - b.landed);
+}
+function bestDeltaPct(m){
+  const list = listingsFor(m.slug);
+  if (!list.length || !m.msrp_sgd) return null;
+  return ((list[0].landed - m.msrp_sgd) / m.msrp_sgd) * 100;
+}
+
 function render(){
-  // brand filter chips (rendered inline each time)
-  const brands = ["all", ...new Set(MODELS.map(m=>m.brand))];
-  document.getElementById("filters").innerHTML = brands.map(b =>
-    `<button class="${activeBrand===b?'on':''}" onclick="activeBrand='${b}';render()">${b==="all"?"All brands":b}</button>`).join("");
-  const grid = document.getElementById("grid");
-  grid.innerHTML = MODELS.filter(m=>activeBrand==="all"||m.brand===activeBrand).map(m=>{
-    const rows = priceEntries(m);
-    const valid = rows.filter(r=>r.sgd!=null);
-    const best = valid.length ? Math.min(...valid.map(r=>r.sgd)) : null;
-    return `<div class="card">
-      <div class="brandline"><span class="b">${m.brand}</span><span class="fit">${m.wrist_fit}</span></div>
-      <div class="name">${m.model}</div>
-      <div class="nick">${m.nickname} · ref ${m.ref}</div>
-      ${rows.map(r=>`<div class="pricerow"><span class="retailer">${r.retailer}</span><span class="price ${r.sgd==null?'na':''}">${r.sgd==null?"—":("S$"+r.sgd.toLocaleString())}</span></div>`).join("")}
-      ${best!=null?`<div class="best">▲ cheapest ${best===m.msrp_sgd?"at RRP":"S$"+best.toLocaleString()}</div>`:""}
-      <div class="msrp">RRP S$${m.msrp_sgd.toLocaleString()}</div>
-      <div class="specs">${m.diameter}mm case · L2L ${m.lug_to_lug}mm</div>
-    </div>`;
+  const q = document.getElementById("search").value.trim().toLowerCase();
+  const kind = document.getElementById("kind-filter").value;
+  const sortMode = document.getElementById("sort").value;
+
+  const brands = ["all", ...new Set(MODELS.map(m => m.brand))];
+  document.getElementById("brand-filters").innerHTML = brands.map(b =>
+    `<button type="button" class="${activeBrand === b ? 'on' : ''}" data-brand="${esc(b)}">${b === "all" ? "All brands" : esc(b)}</button>`
+  ).join("");
+  document.querySelectorAll("#brand-filters button").forEach(btn => {
+    btn.addEventListener("click", () => { activeBrand = btn.getAttribute("data-brand"); render(); });
+  });
+
+  let rows = MODELS.filter(m => {
+    if (activeBrand !== "all" && m.brand !== activeBrand) return false;
+    if (q && !(m.brand + " " + m.model + " " + m.ref + " " + (m.nickname || "")).toLowerCase().includes(q)) return false;
+    const list = listingsFor(m.slug);
+    if (kind === "priced" && !list.length) return false;
+    if (kind === "grey" && !list.some(x => x.kind === "Grey" || x.kind === "Pre-owned")) return false;
+    if (kind === "ad" && !list.some(x => x.kind === "AD")) return false;
+    return true;
+  });
+
+  rows.sort((a, b) => {
+    if (sortMode === "rrp-asc") return (a.msrp_sgd || 9e9) - (b.msrp_sgd || 9e9);
+    if (sortMode === "rrp-desc") return (b.msrp_sgd || -1) - (a.msrp_sgd || -1);
+    if (sortMode === "delta") {
+      const da = bestDeltaPct(a), db = bestDeltaPct(b);
+      if (da == null && db == null) return 0;
+      if (da == null) return 1;
+      if (db == null) return -1;
+      return da - db;
+    }
+    return (a.brand + " " + a.model).localeCompare(b.brand + " " + b.model);
+  });
+
+  const pricedTotal = rows.filter(m => listingsFor(m.slug).length > 0).length;
+  document.getElementById("count").textContent = `${rows.length} model(s) shown · ${pricedTotal} with tracked listing(s)`;
+
+  document.getElementById("grid").innerHTML = rows.map(m => {
+    const l2l = m.l2l_mm != null
+      ? `${m.l2l_mm} mm L2L${m.l2l_source === "third-party" ? "*" : ""}`
+      : "L2L unpub.";
+    const list = listingsFor(m.slug);
+    const listHtml = list.length ? list.map(e => {
+      const isStale = e.ageDays != null && e.ageDays > STALE_DAYS;
+      const delta = m.msrp_sgd ? ((e.landed - m.msrp_sgd) / m.msrp_sgd) * 100 : null;
+      const badges = [];
+      if (e.gstApplied) badges.push(`<span class="badge badge-neutral">+9% SG GST est.</span>`);
+      if (isStale) badges.push(`<span class="badge badge-warn">Stale (${e.ageDays}d)</span>`);
+      if (delta != null) {
+        if (delta > 0.5) badges.push(`<span class="badge badge-bad">+${delta.toFixed(0)}% above RRP</span>`);
+        else if (delta < -0.5) badges.push(`<span class="badge badge-ok">${delta.toFixed(0)}% vs RRP</span>`);
+      }
+      const stickerLabel = e.currency === "SGD"
+        ? `S$${Number(e.sticker_price).toLocaleString("en-SG")}`
+        : `${esc(e.currency)} ${Number(e.sticker_price).toLocaleString("en-US")}`;
+      return `<div class="listing">
+        <div class="listing-top">
+          <span>${esc(e.retailer)} <span class="badge badge-neutral">${esc(e.kind)}</span></span>
+          <span class="listing-price">${fmtSgd(e.landed)}</span>
+        </div>
+        <div class="listing-meta">
+          <span>Sticker: ${stickerLabel}</span>
+          <span>· ${esc(e.condition || "New")}</span>
+          <span>· Checked ${esc(e.checked_at)}</span>
+          ${e.url ? `· <a href="${esc(e.url)}" target="_blank" rel="noopener nofollow">Source ↗</a>` : ""}
+        </div>
+        ${badges.length ? `<div class="badges">${badges.join("")}</div>` : ""}
+      </div>`;
+    }).join("") : `<div class="empty-listing">No active grey/AD listing logged yet.</div>`;
+
+    return `<article class="card">
+      <div class="brandline">
+        <span class="b">${esc(m.brand)}</span>
+        <span class="size-pill">${m.diameter_mm} mm · ${l2l}</span>
+      </div>
+      <div class="name">${esc(m.model)}</div>
+      <div class="sub">${esc(m.nickname || "")} · Ref ${esc(m.ref)}</div>
+      <div class="rrp-row">
+        <span class="label">SG RRP${m.msrp_source ? ` (${esc(m.msrp_source.replace(" (wristfitsg.com)", ""))})` : ""}</span>
+        <span class="val">${fmtSgd(m.msrp_sgd)}</span>
+      </div>
+      ${listHtml}
+      <div class="card-foot">
+        <span class="sub">Path: ${esc(m.sg_path || "—")}</span>
+        <a href="${esc(m.wristfit_url)}">Check Fit on wristfitsg.com →</a>
+      </div>
+    </article>`;
   }).join("");
 }
-load();
+
+async function init(){
+  try{
+    const [m, p] = await Promise.all([
+      fetch("data/models.json").then(r => r.json()),
+      fetch("data/prices.json").then(r => r.json()).catch(() => null)
+    ]);
+    MODELS = m.models || [];
+    PRICES = p;
+    document.getElementById("fx-date").textContent = (PRICES && PRICES.fx_updated_at) || "—";
+    render();
+  }catch(err){
+    document.getElementById("grid").innerHTML = `<div class="card">Failed to load data: ${esc(err)}</div>`;
+  }
+}
+
+document.getElementById("search").addEventListener("input", render);
+document.getElementById("kind-filter").addEventListener("change", render);
+document.getElementById("sort").addEventListener("change", render);
+init();
 </script>
 </body>
 </html>
