@@ -1,36 +1,62 @@
 {
-  "checked_at": "2026-10-15 12:56:09",
-  "fx_aud_sgd": 0.88,
-  "source": "thehourglass.com/en-au catalog (scraped via browser)",
+  "checked_at": "2026-10-15",
+  "fx_updated_at": "2027-01-01",
+  "gst_rate": 0.09,
+  "gst_threshold_sgd": 400.0,
+  "fx_rates_to_sgd": {
+    "SGD": 1.0,
+    "AUD": 0.844737,
+    "USD": 1.303169,
+    "EUR": 1.379405,
+    "JPY": 0.008015
+  },
   "models": {
     "tudor-ranger-39": [
       {
         "retailer": "The Hour Glass (AU)",
-        "price_aud": 5110.0,
         "kind": "AD",
-        "url": "https://www.thehourglass.com/en-au/catalog/tudor"
+        "condition": "New",
+        "currency": "AUD",
+        "sticker_price": 5110.0,
+        "overseas": true,
+        "checked_at": "2026-10-15",
+        "url": "https://www.thehourglass.com/en-au/catalog/tudor",
+        "note": "AU AD reference listing; overseas import adds 9% SG GST above S$400 CIF.",
+        "price_sgd_ex_gst": 4316.61,
+        "gst_landed_sgd": 4705.1,
+        "gst_applied": true
+      }
+    ],
+    "tudor-black-bay-54": [
+      {
+        "retailer": "The Hour Glass (AU)",
+        "kind": "AD",
+        "condition": "New",
+        "currency": "AUD",
+        "sticker_price": 6290.0,
+        "overseas": true,
+        "checked_at": "2026-10-15",
+        "url": "https://www.thehourglass.com/en-au/catalog/tudor",
+        "note": "AU AD reference listing (deduplicated from Oct 2026 crawl).",
+        "price_sgd_ex_gst": 5313.4,
+        "gst_landed_sgd": 5791.61,
+        "gst_applied": true
       }
     ],
     "tudor-black-bay-54-blue-bracelet": [
       {
         "retailer": "The Hour Glass (AU)",
-        "price_aud": 6630.0,
         "kind": "AD",
-        "url": "https://www.thehourglass.com/en-au/catalog/tudor"
-      }
-    ],
-    "tudor-black-bay-54-black-bracelet": [
-      {
-        "retailer": "The Hour Glass (AU)",
-        "price_aud": 6630.0,
-        "kind": "AD",
-        "url": "https://www.thehourglass.com/en-au/catalog/tudor"
-      },
-      {
-        "retailer": "The Hour Glass (AU)",
-        "price_aud": 6290.0,
-        "kind": "AD",
-        "url": "https://www.thehourglass.com/en-au/catalog/tudor"
+        "condition": "New",
+        "currency": "AUD",
+        "sticker_price": 6630.0,
+        "overseas": true,
+        "checked_at": "2026-10-15",
+        "url": "https://www.thehourglass.com/en-au/catalog/tudor",
+        "note": "AU AD reference listing; overseas import adds 9% SG GST above S$400 CIF.",
+        "price_sgd_ex_gst": 5600.61,
+        "gst_landed_sgd": 6104.66,
+        "gst_applied": true
       }
     ]
   }
