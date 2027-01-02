@@ -1,6 +1,6 @@
 {
-  "checked_at": "2026-10-15",
-  "fx_updated_at": "2027-01-01",
+  "checked_at": "2027-01-02",
+  "fx_updated_at": "2027-01-02",
   "gst_rate": 0.09,
   "gst_threshold_sgd": 400.0,
   "fx_rates_to_sgd": {
@@ -13,50 +13,114 @@
   "models": {
     "tudor-ranger-39": [
       {
-        "retailer": "The Hour Glass (AU)",
-        "kind": "AD",
+        "retailer": "Jomashop",
+        "kind": "Grey",
         "condition": "New",
-        "currency": "AUD",
-        "sticker_price": 5110.0,
+        "currency": "USD",
+        "sticker_price": 3425.0,
         "overseas": true,
-        "checked_at": "2026-10-15",
-        "url": "https://www.thehourglass.com/en-au/catalog/tudor",
-        "note": "AU AD reference listing; overseas import adds 9% SG GST above S$400 CIF.",
-        "price_sgd_ex_gst": 4316.61,
-        "gst_landed_sgd": 4705.1,
+        "checked_at": "2027-01-02",
+        "url": "https://www.jomashop.com/search?q=M79950-0001",
+        "note": "Stainless steel bracelet ref M79950-0001; grey-dealer warranty. Overseas import adds 9% SG GST above S$400 CIF.",
+        "price_sgd_ex_gst": 4463.35,
+        "gst_landed_sgd": 4865.05,
+        "gst_applied": true
+      }
+    ],
+    "tudor-pelagos-39": [
+      {
+        "retailer": "Jomashop",
+        "kind": "Grey",
+        "condition": "New",
+        "currency": "USD",
+        "sticker_price": 5062.5,
+        "overseas": true,
+        "checked_at": "2027-01-02",
+        "url": "https://www.jomashop.com/search?q=M25407N-0001",
+        "note": "Grey-dealer warranty. Overseas import adds 9% SG GST above S$400 CIF.",
+        "price_sgd_ex_gst": 6597.29,
+        "gst_landed_sgd": 7191.05,
         "gst_applied": true
       }
     ],
     "tudor-black-bay-54": [
       {
-        "retailer": "The Hour Glass (AU)",
-        "kind": "AD",
-        "condition": "New",
-        "currency": "AUD",
-        "sticker_price": 6290.0,
+        "retailer": "Jomashop",
+        "kind": "Pre-owned",
+        "condition": "Pre-owned",
+        "currency": "USD",
+        "sticker_price": 3495.0,
         "overseas": true,
-        "checked_at": "2026-10-15",
-        "url": "https://www.thehourglass.com/en-au/catalog/tudor",
-        "note": "AU AD reference listing (deduplicated from Oct 2026 crawl).",
-        "price_sgd_ex_gst": 5313.4,
-        "gst_landed_sgd": 5791.61,
+        "checked_at": "2027-01-02",
+        "url": "https://www.jomashop.com/search?q=M79000N-0001",
+        "note": "Pre-owned listing; overseas import adds 9% SG GST above S$400 CIF.",
+        "price_sgd_ex_gst": 4554.58,
+        "gst_landed_sgd": 4964.49,
         "gst_applied": true
       }
     ],
-    "tudor-black-bay-54-blue-bracelet": [
+    "tissot-prx-35-auto": [
       {
-        "retailer": "The Hour Glass (AU)",
+        "retailer": "Jomashop",
+        "kind": "Grey",
+        "condition": "New",
+        "currency": "USD",
+        "sticker_price": 570.0,
+        "overseas": true,
+        "checked_at": "2027-01-02",
+        "url": "https://www.jomashop.com/search?q=T137.207.11.051.00",
+        "note": "Black dial (T137.207.11.051.00); grey-dealer warranty.",
+        "price_sgd_ex_gst": 742.81,
+        "gst_landed_sgd": 809.66,
+        "gst_applied": true
+      }
+    ],
+    "hamilton-murph-38": [
+      {
+        "retailer": "Jomashop",
+        "kind": "Grey",
+        "condition": "New",
+        "currency": "USD",
+        "sticker_price": 880.0,
+        "overseas": true,
+        "checked_at": "2027-01-02",
+        "url": "https://www.jomashop.com/search?q=H70405730",
+        "note": "Leather strap ref H70405730; grey-dealer warranty.",
+        "price_sgd_ex_gst": 1146.79,
+        "gst_landed_sgd": 1250.0,
+        "gst_applied": true
+      }
+    ],
+    "seiko-5-mid-field": [
+      {
+        "retailer": "Sky Watches (SG)",
         "kind": "AD",
         "condition": "New",
-        "currency": "AUD",
-        "sticker_price": 6630.0,
-        "overseas": true,
-        "checked_at": "2026-10-15",
-        "url": "https://www.thehourglass.com/en-au/catalog/tudor",
-        "note": "AU AD reference listing; overseas import adds 9% SG GST above S$400 CIF.",
-        "price_sgd_ex_gst": 5600.61,
-        "gst_landed_sgd": 6104.66,
-        "gst_applied": true
+        "currency": "SGD",
+        "sticker_price": 420.0,
+        "overseas": false,
+        "checked_at": "2027-01-02",
+        "url": "https://www.skywatches.com.sg/search?q=SRPJ81K1",
+        "note": "Local SG listing (SRPJ81K1); no additional import GST.",
+        "price_sgd_ex_gst": 420.0,
+        "gst_landed_sgd": 420.0,
+        "gst_applied": false
+      }
+    ],
+    "citizen-tsuyosa-37": [
+      {
+        "retailer": "Sky Watches (SG)",
+        "kind": "AD",
+        "condition": "New",
+        "currency": "SGD",
+        "sticker_price": 510.0,
+        "overseas": false,
+        "checked_at": "2027-01-02",
+        "url": "https://www.skywatches.com.sg/search?q=NJ0200",
+        "note": "Green dial variant NJ0200-50X; local SG listing, no additional import GST.",
+        "price_sgd_ex_gst": 510.0,
+        "gst_landed_sgd": 510.0,
+        "gst_applied": false
       }
     ]
   }

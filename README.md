@@ -5,7 +5,8 @@ Companion **Singapore watch & grey-market price reference** for [wristfitsg.com]
 - Hosted on **GitHub Pages** from `main` branch (`/`).
 - Every model's ref, diameter, lug-to-lug, and SG RRP is synced from `wristfitsg.com`.
 - Overseas listings automatically compute **estimated landed SGD** (converted FX + **9% SG import GST** above S$400 CIF).
-- Listings older than 30 days are flagged **Stale**, and listings above SG RRP are flagged **Above RRP**.
+- Listings older than **14 days** are flagged **Stale**, and listings above SG RRP are flagged **Above RRP**.
+- **Weekly refresh policy:** Refreshed weekly (Mondays). **Carousell listings are excluded** — use transparent SG retailers (Sky Watches, H2 Hub, City Chain, CreationWatches) or established grey/market benchmarks (Jomashop, SakuraWatches, Chrono24).
 
 ## Updating listings
 

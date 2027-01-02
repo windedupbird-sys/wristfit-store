@@ -18,7 +18,8 @@ PRICES_PATH = ROOT / "data" / "prices.json"
 
 ALLOWED_KINDS = {"AD", "Grey", "Pre-owned"}
 ALLOWED_L2L_SOURCES = {"official", "third-party", "unpublished"}
-STALE_DAYS = 30
+BLOCKED_DOMAINS = ("carousell.sg", "carousell.com")
+STALE_DAYS = 14
 FRANKFURTER_URL = "https://api.frankfurter.app/latest?from=SGD&to=AUD,USD,EUR,JPY"
 
 
@@ -113,6 +114,10 @@ def validate_and_build(refresh_fx: bool = False, write: bool = True) -> int:
                 return 1
             checked_str = e.get("checked_at")
             checked_dt = dt.date.fromisoformat(checked_str)
+            url_str = str(e.get("url") or "").lower()
+            if any(bad in url_str for bad in BLOCKED_DOMAINS):
+                print(f"error: {slug}[{idx}] blocked source domain (Carousell skipped by policy): {url_str}", file=sys.stderr)
+                return 1
             overseas = bool(e.get("overseas", False))
             base_sgd, landed_sgd, gst_applied = compute_landed_sgd(
                 float(sticker), e["currency"], overseas, fx_rates, gst_rate, gst_threshold
