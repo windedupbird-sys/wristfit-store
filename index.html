@@ -75,14 +75,14 @@ footer a{color:var(--acc)}
   <div class="meta-bar">
     <span>FX updated: <strong id="fx-date">—</strong></span>
     <span>GST rule: <strong>9% above S$400 CIF</strong> (overseas)</span>
-    <span>Staleness cutoff: <strong>30 days</strong></span>
+    <span>Staleness cutoff: <strong>14 days</strong></span>
   </div>
 </header>
 
 <div class="banner">
   <strong>Price reference only — not an endorsement.</strong> Always verify warranty, box/papers, serial, and live stock with the seller before paying.
   Overseas listings show <strong>estimated landed SGD</strong> (converted using recorded FX + 9% Singapore import GST above S$400 CIF).
-  Listings older than 30 days are flagged <span class="badge badge-warn">Stale</span>.
+  Listings older than 14 days are flagged <span class="badge badge-warn">Stale</span>. Carousell listings are excluded.
 </div>
 
 <div class="controls">
@@ -112,7 +112,7 @@ footer a{color:var(--acc)}
 </div>
 
 <script>
-const STALE_DAYS = 30;
+const STALE_DAYS = 14;
 let MODELS = [];
 let PRICES = null;
 let activeBrand = "all";
